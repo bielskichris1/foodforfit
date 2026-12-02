@@ -1123,6 +1123,80 @@
       white-space: nowrap;
     }
 
+    .week-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .week-ctrl-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .week-chip, .week-step {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .week-chip.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--text-main);
+    }
+
+    .week-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .week-step {
+      padding: 0;
+      font-size: 1.1rem;
+    }
+
+    #week-days-input {
+      width: 52px;
+      min-height: 40px;
+      text-align: center;
+      font-weight: 800;
+      padding: 0 4px;
+    }
+
+    .week-sum {
+      margin-top: 6px;
+      border-width: 2px;
+      border-color: var(--emerald);
+      background: var(--bg-card, var(--bg-page));
+      cursor: default;
+    }
+
+    .week-sum .week-day {
+      color: var(--text-main);
+    }
+
+    .week-sum .week-vals {
+      color: var(--text-main);
+    }
+
+    .week-sum-pills {
+      margin-top: 8px;
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1400,8 +1474,20 @@
         <div class="card-head">
           <h2 class="card-title">Wochenübersicht <span id="week-sub" class="week-sub"></span></h2>
         </div>
+        <div class="week-ctrl" id="week-ctrl">
+          <span class="week-ctrl-label">Tage:</span>
+          <button type="button" class="week-chip" data-week-days="7">7</button>
+          <button type="button" class="week-chip" data-week-days="14">14</button>
+          <button type="button" class="week-chip" data-week-days="30">30</button>
+          <span class="week-stepper">
+            <button type="button" class="week-step" id="week-days-minus" aria-label="Einen Tag weniger">−</button>
+            <input type="text" inputmode="numeric" id="week-days-input" class="input" maxlength="2" aria-label="Anzahl angezeigter Tage" />
+            <button type="button" class="week-step" id="week-days-plus" aria-label="Einen Tag mehr">+</button>
+          </span>
+        </div>
         <div id="week-avgs" class="meal-pills week-avgs"></div>
         <div id="week-rows" class="week-rows"></div>
+        <div id="week-sum-pills" class="meal-pills week-sum-pills"></div>
       </div>
     </section>
 
@@ -2379,12 +2465,31 @@
         renderBackupBanner();
       }
 
+      function fmtGroup(v) { return Math.round(v).toLocaleString('de-DE'); }
+
+      var WEEK_DAYS_KEY = 'foodforfit_week_days';
+      var WEEK_DAYS_MIN = 1, WEEK_DAYS_MAX = 90;
+      var weekDays = 7;
+      try {
+        var storedWd = parseInt(window.localStorage.getItem(WEEK_DAYS_KEY), 10);
+        if (storedWd >= WEEK_DAYS_MIN && storedWd <= WEEK_DAYS_MAX) weekDays = storedWd;
+      } catch (e) { /* Standard 7 */ }
+
+      function setWeekDays(n) {
+        n = parseInt(n, 10);
+        if (isNaN(n)) n = weekDays;
+        weekDays = Math.min(WEEK_DAYS_MAX, Math.max(WEEK_DAYS_MIN, n));
+        try { window.localStorage.setItem(WEEK_DAYS_KEY, String(weekDays)); } catch (e) { /* nur pro Sitzung */ }
+        renderWeek();
+      }
+
       function renderWeek() {
         var rows = [];
         var tracked = 0;
         var tK = 0, tE = 0, tKh = 0, tF = 0;
+        var targetSum = 0;
 
-        for (var i = 6; i >= 0; i--) {
+        for (var i = weekDays - 1; i >= 0; i--) {
           var iso = shiftDateIso(currentDate, -i);
           var entries = appState.days[iso] || [];
           var sK = 0, sE = 0, sKh = 0, sF = 0;
@@ -2403,6 +2508,7 @@
             tF += sF;
           }
           var target = getDayMetrics(iso).effectiveTargetKcal;
+          if (has) targetSum += target;
           var pct = target > 0 ? (sK / target) * 100 : 0;
 
           rows.push(
@@ -2414,12 +2520,40 @@
           );
         }
 
-        document.getElementById('week-sub').textContent = '· 7 Tage bis ' + shortDayDe(currentDate);
+        document.getElementById('week-sub').textContent = '· ' + weekDays + (weekDays === 1 ? ' Tag' : ' Tage') + ' bis ' + shortDayDe(currentDate);
+
+        // Summenbalken: Gesamtsumme der angezeigten Tage gegen die Summe der Tagesziele der erfassten Tage
+        var sumPct = targetSum > 0 ? (tK / targetSum) * 100 : 0;
+        rows.push(
+          '<div class="week-row week-sum">' +
+            '<span class="week-day">Σ ' + weekDays + (weekDays === 1 ? ' Tag' : ' Tage') + '</span>' +
+            '<span class="week-bar"><span class="week-bar-fill' + (sumPct > 100 ? ' over' : '') + '" style="width:' + Math.min(100, Math.max(0, sumPct)) + '%"></span></span>' +
+            '<span class="week-vals">' + fmtGroup(tK) + ' kcal · ' + fmtGroup(tE) + ' g EW</span>' +
+          '</div>'
+        );
         document.getElementById('week-rows').innerHTML = rows.join('');
+
+        var sumEl = document.getElementById('week-sum-pills');
+        if (tracked === 0) {
+          sumEl.innerHTML = '';
+        } else {
+          var diff = tK - targetSum;
+          sumEl.innerHTML =
+            '<span class="pill pill-kh">Σ ' + fmtGroup(tKh) + ' g KH</span>' +
+            '<span class="pill pill-fat">Σ ' + fmtGroup(tF) + ' g Fett</span>' +
+            '<span class="pill">Ziel ' + fmtGroup(targetSum) + ' kcal (' + (diff > 0 ? '+' : diff < 0 ? '−' : '±') + fmtGroup(Math.abs(diff)) + ')</span>';
+        }
+
+        var inp = document.getElementById('week-days-input');
+        if (inp && document.activeElement !== inp) inp.value = String(weekDays);
+        var chips = document.querySelectorAll('[data-week-days]');
+        for (var c = 0; c < chips.length; c++) {
+          chips[c].classList.toggle('active', parseInt(chips[c].getAttribute('data-week-days'), 10) === weekDays);
+        }
 
         var avgEl = document.getElementById('week-avgs');
         if (tracked === 0) {
-          avgEl.innerHTML = '<span class="pill">Noch keine Einträge in diesen 7 Tagen</span>';
+          avgEl.innerHTML = '<span class="pill">Noch keine Einträge in diesen ' + weekDays + ' Tagen</span>';
         } else {
           avgEl.innerHTML =
             '<span class="pill pill-kcal">Ø ' + fmtDe(tK / tracked, 0) + ' kcal</span>' +
@@ -3390,6 +3524,18 @@
             renderHeader();
             renderPlanTab();
           }
+        });
+
+        // Wochenübersicht: Anzahl Tage einstellen
+        document.getElementById('week-ctrl').addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-week-days]');
+          if (chip) { setWeekDays(chip.getAttribute('data-week-days')); return; }
+          if (e.target.closest('#week-days-minus')) setWeekDays(weekDays - 1);
+          else if (e.target.closest('#week-days-plus')) setWeekDays(weekDays + 1);
+        });
+        document.getElementById('week-days-input').addEventListener('change', function () {
+          setWeekDays(this.value);
+          this.value = String(weekDays);
         });
 
         // Wochenübersicht: Tag antippen
