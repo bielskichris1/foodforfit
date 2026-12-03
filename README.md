@@ -30,12 +30,12 @@ Alle Dateien müssen im **gleichen Ordner** liegen (oberste Ebene des Repository
 
 Die lokalen Daten hängen an der Adresse der Seite. Auf der neuen Adresse startet die App deshalb leer.
 
-1. In der **alten Version**: *Ziele & Backup → JSON-Datei herunterladen*.
-2. In der **neuen App**: *Ziele & Backup → JSON-Datei importieren* und bestätigen.
+1. In der **alten Version**: *Zahnrad oben rechts → JSON-Datei herunterladen*.
+2. In der **neuen App**: *Zahnrad oben rechts → JSON-Datei importieren* und bestätigen.
 
 ## Foto-Scan einrichten
 
-Unter *Ziele & Backup → Gemini Vision API-Key* den eigenen Key (kostenlos in Google AI Studio) eintragen und mit *Verbindung testen* prüfen. Der Key liegt nur in diesem Browser und ist im JSON-Backup enthalten – Backups deshalb nicht weitergeben. Der Scan braucht Internet, alles andere funktioniert offline.
+Unter *Zahnrad oben rechts → Gemini Vision API-Key* den eigenen Key (kostenlos in Google AI Studio) eintragen und mit *Verbindung testen* prüfen. Der Key liegt nur in diesem Browser und ist im JSON-Backup enthalten – Backups deshalb nicht weitergeben. Der Scan braucht Internet, alles andere funktioniert offline.
 
 Standardmodell ist `gemini-3.5-flash-lite` (klein, schnell, meist großzügigstes Gratis-Kontingent). Meldet Google „Modell nicht gefunden“ (HTTP 404), probiert die App automatisch aktuelle Alternativen durch und merkt sich das funktionierende Modell. Bei Bedarf lässt sich der Modellname im gleichen Bereich von Hand ändern.
 
@@ -50,6 +50,12 @@ Beim Etiketten-Scan wird eine angegebene Portionsgröße (z. B. „Portion = 200
 ## Übersicht mit frei wählbarer Tageszahl
 
 Unten im Tagesplan zeigt die Übersicht standardmäßig 7 Tage. Mit den Buttons 7 / 14 / 30 oder mit − / + bzw. direkter Eingabe (1–90) stellst du die Anzahl ein; sie wird auf dem Gerät gemerkt. Die letzte Zeile „Σ“ rechnet alle angezeigten Tage zusammen (kcal, Eiweiß, KH, Fett). Der Balken vergleicht die Summe mit den Tageszielen der erfassten Tage, darunter steht die Abweichung zum Ziel.
+
+## Einstellungen und Google-Drive-Sicherung (Zahnrad)
+
+Das runde Zahnrad oben rechts neben dem Hell/Dunkel-Schalter öffnet die Einstellungen: Google-Drive-Sicherung, Gemini-API-Key und JSON-Backup (Export, Import, Zurücksetzen). Der Tab *Ziele* enthält nur noch Tagesziele und Morgenroutine.
+
+**Drive-Sicherung einrichten (einmalig):** Die Anleitung steht in den Einstellungen unter „Einrichtung der Client-ID“. Kurz: in der Google Cloud Console ein Projekt anlegen, die Google Drive API aktivieren, einen OAuth-Client vom Typ *Webanwendung* mit der Adresse deiner GitHub-Pages-Seite als autorisierte JavaScript-Quelle erstellen, dich als Testnutzer eintragen und die Client-ID in die App einfügen. Danach genügt ein Tipp auf *In Google Drive sichern* bzw. *Aus Google Drive wiederherstellen*. Die Datei `food-for-fit-backup.json` liegt sichtbar in deinem Drive, die App sieht nur diese eigene Datei.
 
 ## Updates einspielen
 

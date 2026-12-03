@@ -233,6 +233,52 @@
       color: var(--text-secondary);
     }
 
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .drive-modal-box {
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-page);
+    }
+
+    #reset-modal, #json-paste-modal, #confirm-modal {
+      z-index: 10000;
+    }
+
+    .drive-help {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .drive-help summary {
+      font-weight: 800;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+
+    .drive-help ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .drive-help li {
+      margin-bottom: 6px;
+    }
+
+    .drive-help code {
+      word-break: break-all;
+      background: var(--bg-subtle);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
     .theme-toggle:hover {
       background: var(--hover-neutral);
     }
@@ -1245,6 +1291,13 @@
             <p>Bodyscan-Makros &amp; Gemini Vision</p>
           </div>
         </div>
+        <div class="header-icons">
+        <button type="button" id="btn-drive-open" class="theme-toggle" aria-label="Einstellungen" title="Einstellungen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
         <button type="button" id="btn-theme-toggle" class="theme-toggle" aria-label="Farbschema wechseln" title="Hell / Dunkel">
           <span class="tt-sun" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1258,6 +1311,7 @@
             </svg>
           </span>
         </button>
+        </div>
       </div>
       <div class="header-btns">
         <button type="button" id="btn-jump-today" class="btn-pill-emerald">Heute</button>
@@ -1309,10 +1363,11 @@
 
       <button type="button" class="nav-tab-btn" data-tab="tab-settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
         </svg>
-        <span>Ziele &amp; Backup</span>
+        <span>Ziele</span>
       </button>
     </nav>
 
@@ -1557,7 +1612,7 @@
           <img id="scan-preview-img" src="" alt="Vorschau Nährwerttabelle" />
           <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
             <button type="button" id="btn-retry-gemini" class="btn-sm btn-primary">Erneut mit Gemini scannen</button>
-            <button type="button" id="btn-open-key-settings" class="btn-sm btn-outline">API-Key in Ziele &amp; Backup</button>
+            <button type="button" id="btn-open-key-settings" class="btn-sm btn-outline">API-Key in den Einstellungen</button>
           </div>
         </div>
 
@@ -1749,7 +1804,69 @@
           <button type="submit" class="btn btn-primary" style="width: 100%;">Morgenroutine speichern</button>
         </form>
       </div>
+    </section>
+  </div>
 
+  <!-- Custom Reset Modal -->
+  <div id="reset-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 8px;">App auf Standardwerte zurücksetzen?</h3>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px;">
+        Alle Einträge, Favoriten und Ziele werden gelöscht. Danach gelten wieder die Basis-Ziele (2900,0 kcal), eine leere Favoritenliste und der heutige Tag mit Morgenroutine. Dein Gemini API-Key bleibt erhalten.
+      </p>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="btn-reset-cancel" class="btn btn-outline" style="flex: 1;">Abbrechen</button>
+        <button type="button" id="btn-reset-confirm" class="btn btn-danger" style="flex: 1;">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom JSON Paste Modal -->
+  <div id="json-paste-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 8px;">JSON-Backup einfügen</h3>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
+        Füge hier den kopierten JSON-Backup-Text ein:
+      </p>
+      <textarea id="json-paste-textarea" class="notes-textarea" style="min-height: 130px; margin-bottom: 12px;" placeholder="{ ... }"></textarea>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="btn-paste-json-cancel" class="btn btn-outline" style="flex: 1;">Abbrechen</button>
+        <button type="button" id="btn-paste-json-apply" class="btn btn-primary" style="flex: 1;">Importieren</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Drive Sicherung -->
+  <div id="drive-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="drive-title">
+    <div class="modal-box drive-modal-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <h3 id="drive-title" style="font-size: 1.05rem; font-weight: 800;">Einstellungen</h3>
+        <button type="button" id="btn-drive-x" class="theme-toggle" style="width: 40px; height: 40px;" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="card" id="drive-card">
+      <div class="card-head"><h2 class="card-title">Google Drive Sicherung</h2></div>
+      <p id="drive-last" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;"></p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" id="btn-drive-backup" class="btn btn-primary">In Google Drive sichern</button>
+        <button type="button" id="btn-drive-restore" class="btn btn-outline">Aus Google Drive wiederherstellen</button>
+      </div>
+      <div id="gdrive-notice" class="notice-box notice-info hidden" style="margin-top: 12px;"></div>
+      <div class="field" style="margin-top: 14px;">
+        <label for="gdrive-client-id">Google Client-ID (einmalig eintragen)</label>
+        <input type="text" id="gdrive-client-id" class="input" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+      <details class="drive-help">
+        <summary>Einrichtung der Client-ID (ca. 5 Minuten)</summary>
+        <ol>
+          <li>Auf <code>console.cloud.google.com</code> mit deinem Google-Konto anmelden und ein <b>neues Projekt</b> anlegen.</li>
+          <li><b>APIs &amp; Dienste → Bibliothek</b>: „Google Drive API“ suchen und <b>aktivieren</b>.</li>
+          <li><b>OAuth-Zustimmungsbildschirm</b> (bzw. „Google Auth Platform“) einrichten: Typ <b>Extern</b>, App-Name frei wählen, deine E-Mail eintragen. Unter <b>Testnutzer</b> deine eigene Google-Adresse hinzufügen.</li>
+          <li><b>Clients → Client erstellen</b>: Typ <b>Webanwendung</b>. Bei „Autorisierte JavaScript-Quellen“ diese Adresse eintragen (ohne Pfad am Ende): <code id="drive-origin"></code></li>
+          <li>Die erzeugte <b>Client-ID</b> kopieren und oben einfügen.</li>
+        </ol>
+        <p style="margin-top: 6px;">Beim ersten Anmelden zeigt Google „Nicht verifizierte App“: <b>Erweitert → Weiter</b> wählen, das ist bei eigenen Test-Apps normal. Die Sicherung liegt als Datei <code>food-for-fit-backup.json</code> sichtbar in deinem Drive. Die App sieht nur diese eigene Datei, nichts anderes. Das Backup enthält auch deinen Gemini-Key.</p>
+      </details>
+      </div>
       <!-- Optionaler eigener Gemini API-Key -->
       <div class="card" id="apikey-settings-card">
         <div class="card-head">
@@ -1797,35 +1914,8 @@
         </div>
         <button type="button" id="btn-reset-defaults" class="btn btn-danger" style="width: 100%;">App auf Standardwerte zurücksetzen</button>
       </div>
-    </section>
-  </div>
 
-  <!-- Custom Reset Modal -->
-  <div id="reset-modal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 8px;">App auf Standardwerte zurücksetzen?</h3>
-      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px;">
-        Alle Einträge, Favoriten und Ziele werden gelöscht. Danach gelten wieder die Basis-Ziele (2900,0 kcal), eine leere Favoritenliste und der heutige Tag mit Morgenroutine. Dein Gemini API-Key bleibt erhalten.
-      </p>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" id="btn-reset-cancel" class="btn btn-outline" style="flex: 1;">Abbrechen</button>
-        <button type="button" id="btn-reset-confirm" class="btn btn-danger" style="flex: 1;">Zurücksetzen</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom JSON Paste Modal -->
-  <div id="json-paste-modal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 8px;">JSON-Backup einfügen</h3>
-      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-        Füge hier den kopierten JSON-Backup-Text ein:
-      </p>
-      <textarea id="json-paste-textarea" class="notes-textarea" style="min-height: 130px; margin-bottom: 12px;" placeholder="{ ... }"></textarea>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" id="btn-paste-json-cancel" class="btn btn-outline" style="flex: 1;">Abbrechen</button>
-        <button type="button" id="btn-paste-json-apply" class="btn btn-primary" style="flex: 1;">Importieren</button>
-      </div>
+      <button type="button" id="btn-drive-close" class="btn btn-outline" style="width: 100%;">Schließen</button>
     </div>
   </div>
 
@@ -3105,7 +3195,7 @@
         var key = (appState.customApiKey || '').trim();
         var model = appState.geminiModel || DEFAULT_GEMINI_MODEL;
         if (!key) {
-          showEstimateNotice('Für die KI-Schätzung brauchst du einen eigenen Gemini API-Key. Trage ihn unter "Ziele & Backup" ein.', 'info');
+          showEstimateNotice('Für die KI-Schätzung brauchst du einen eigenen Gemini API-Key. Trage ihn in den Einstellungen (Zahnrad oben rechts) ein.', 'info');
           return;
         }
 
@@ -3302,10 +3392,10 @@
         }
         var st = err && err.status;
         if (st === 400 || st === 401 || st === 403) {
-          return 'Die Anfrage wurde abgelehnt (HTTP ' + st + '). Meist ist der API-Key ungültig – bitte unter "Ziele & Backup" prüfen.';
+          return 'Die Anfrage wurde abgelehnt (HTTP ' + st + '). Meist ist der API-Key ungültig – bitte in den Einstellungen (Zahnrad oben rechts) prüfen.';
         }
         if (st === 404) {
-          return 'Kein passendes Gemini-Modell gefunden (zuletzt probiert: "' + model + '", HTTP 404). Bitte unter "Ziele & Backup" einen aktuellen Modellnamen aus Google AI Studio eintragen.';
+          return 'Kein passendes Gemini-Modell gefunden (zuletzt probiert: "' + model + '", HTTP 404). Bitte in den Einstellungen (Zahnrad oben rechts) einen aktuellen Modellnamen aus Google AI Studio eintragen.';
         }
         if (isServerBusy(st)) {
           return 'Die Gemini-Server sind gerade überlastet oder nicht erreichbar (HTTP ' + st + '). Das ist meist nur kurz – bitte in ein paar Sekunden erneut versuchen.';
@@ -3327,7 +3417,7 @@
 
         if (!key) {
           showScanNotice(
-            'Foto wurde geladen. Für die automatische Auswertung brauchst du einen eigenen Gemini API-Key (kostenlos in Google AI Studio). Trage ihn unter "Ziele & Backup" ein – oder tippe die Werte direkt unten ab.',
+            'Foto wurde geladen. Für die automatische Auswertung brauchst du einen eigenen Gemini API-Key (kostenlos in Google AI Studio). Trage ihn in den Einstellungen (Zahnrad oben rechts) ein – oder tippe die Werte direkt unten ab.',
             'info'
           );
           return;
@@ -3460,6 +3550,7 @@
           'Importieren',
           function () {
             var previous = appState;
+            document.getElementById('drive-modal').classList.remove('open');
             appState = next;
             saveState(appState);
             renderAll();
@@ -3493,7 +3584,7 @@
         });
 
         document.getElementById('btn-open-key-settings').addEventListener('click', function () {
-          switchTab('tab-settings');
+          document.getElementById('btn-drive-open').click();
           var card = document.getElementById('apikey-settings-card');
           if (card) card.scrollIntoView({ behavior: 'smooth' });
         });
@@ -3550,7 +3641,7 @@
 
         // Backup-Erinnerung
         document.getElementById('btn-backup-now').addEventListener('click', function () {
-          switchTab('tab-settings');
+          document.getElementById('btn-drive-open').click();
           var card = document.getElementById('backup-card');
           if (card) card.scrollIntoView({ behavior: 'smooth' });
         });
@@ -4048,6 +4139,207 @@
           }
         });
 
+        // ---------- Google Drive Sicherung (Google Identity Services, Scope drive.file) ----------
+        var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+        var DRIVE_FILE_NAME = 'food-for-fit-backup.json';
+        var DRIVE_CLIENT_KEY = 'foodforfit_gdrive_client_id';
+        var DRIVE_LAST_KEY = 'foodforfit_gdrive_last';
+        var driveToken = null;
+        var driveTokenExp = 0;
+        var driveBusy = false;
+        var gisPromise = null;
+
+        function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+        function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* ignorieren */ } }
+
+        function driveClientId() { return lsGet(DRIVE_CLIENT_KEY).trim(); }
+
+        function driveNotice(msg, kind) {
+          var el = document.getElementById('gdrive-notice');
+          if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+          el.className = 'notice-box ' + (kind === 'ok' ? 'notice-success' : kind === 'error' ? 'notice-error' : 'notice-info');
+          el.textContent = msg;
+        }
+
+        function renderDriveLast() {
+          var t = parseInt(lsGet(DRIVE_LAST_KEY), 10);
+          var el = document.getElementById('drive-last');
+          if (t > 0) {
+            var d = new Date(t);
+            el.textContent = 'Letzte Drive-Sicherung von diesem Gerät: ' + formatDateDe(dateToIso(d)) + ', ' +
+              ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' Uhr';
+          } else {
+            el.textContent = 'Sichert deine Daten als Datei in deinem eigenen Google Drive und holt sie bei Bedarf zurück.';
+          }
+        }
+
+        function gisReady() {
+          return !!(window.google && window.google.accounts && window.google.accounts.oauth2);
+        }
+
+        function loadGis() {
+          if (gisReady()) return Promise.resolve();
+          if (gisPromise) return gisPromise;
+          gisPromise = new Promise(function (resolve, reject) {
+            var sc = document.createElement('script');
+            sc.src = 'https://accounts.google.com/gsi/client';
+            sc.async = true;
+            sc.onload = function () { gisReady() ? resolve() : reject(new Error('NO_GIS')); };
+            sc.onerror = function () { gisPromise = null; reject(new Error('NO_GIS')); };
+            document.head.appendChild(sc);
+          });
+          return gisPromise;
+        }
+
+        function getDriveToken() {
+          return new Promise(function (resolve, reject) {
+            if (driveToken && Date.now() < driveTokenExp - 60000) { resolve(driveToken); return; }
+            var cid = driveClientId();
+            if (!cid) { reject(new Error('NO_CLIENT')); return; }
+            if (!gisReady()) { reject(new Error('NO_GIS')); return; }
+            var client = window.google.accounts.oauth2.initTokenClient({
+              client_id: cid,
+              scope: DRIVE_SCOPE,
+              callback: function (resp) {
+                if (!resp || resp.error || !resp.access_token) { reject(new Error((resp && resp.error) || 'AUTH')); return; }
+                driveToken = resp.access_token;
+                driveTokenExp = Date.now() + (parseInt(resp.expires_in, 10) || 3600) * 1000;
+                resolve(driveToken);
+              },
+              error_callback: function (err) { reject(new Error((err && err.type) || 'popup_failed_to_open')); }
+            });
+            client.requestAccessToken({ prompt: '' });
+          });
+        }
+
+        function driveFetch(url, opts) {
+          opts = opts || {};
+          opts.headers = Object.assign({ Authorization: 'Bearer ' + driveToken }, opts.headers || {});
+          return fetch(url, opts).then(function (res) {
+            if (!res.ok) {
+              var e = new Error('HTTP ' + res.status);
+              e.status = res.status;
+              if (res.status === 401) { driveToken = null; }
+              throw e;
+            }
+            return res;
+          });
+        }
+
+        function driveFindFile() {
+          var q = "name='" + DRIVE_FILE_NAME + "' and trashed=false";
+          var url = 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) +
+            '&fields=' + encodeURIComponent('files(id,modifiedTime)') + '&orderBy=modifiedTime%20desc&pageSize=1';
+          return driveFetch(url).then(function (r) { return r.json(); }).then(function (j) {
+            return j.files && j.files.length ? j.files[0] : null;
+          });
+        }
+
+        function driveUpload(text, existing) {
+          if (existing) {
+            return driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + existing.id + '?uploadType=media', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: text
+            });
+          }
+          var boundary = 'fff' + Date.now();
+          var body = '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' +
+            JSON.stringify({ name: DRIVE_FILE_NAME, mimeType: 'application/json' }) +
+            '\r\n--' + boundary + '\r\nContent-Type: application/json\r\n\r\n' + text + '\r\n--' + boundary + '--';
+          return driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'multipart/related; boundary=' + boundary },
+            body: body
+          });
+        }
+
+        function driveErrorText(err) {
+          var m = err && err.message || '';
+          if (m === 'NO_CLIENT') return 'Bitte zuerst unten die Google Client-ID eintragen (Anleitung aufklappen).';
+          if (m === 'NO_GIS') return navigator.onLine === false ? 'Du bist offline. Für Drive wird Internet gebraucht.' : 'Die Google-Anmeldung konnte nicht geladen werden. Bitte Verbindung prüfen und erneut versuchen.';
+          if (m === 'popup_closed' || m === 'access_denied') return 'Anmeldung abgebrochen oder nicht erlaubt. Ist deine Adresse als Testnutzer eingetragen?';
+          if (m === 'popup_failed_to_open') return 'Das Anmeldefenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.';
+          if (err && err.status === 401) return 'Anmeldung abgelaufen. Bitte erneut versuchen.';
+          if (err && err.status === 403) return 'Zugriff verweigert (HTTP 403). Ist die Google Drive API im Projekt aktiviert?';
+          if (err && err.status) return 'Google Drive meldet HTTP ' + err.status + '.';
+          return 'Fehler: ' + (m || 'unbekannt') + (navigator.onLine === false ? ' (offline)' : '');
+        }
+
+        function setDriveBusy(on, label) {
+          driveBusy = on;
+          document.getElementById('btn-drive-backup').disabled = on;
+          document.getElementById('btn-drive-restore').disabled = on;
+          if (on) driveNotice(label || 'Bitte warten …', 'info');
+        }
+
+        function openDriveModal() {
+          driveNotice('');
+          document.getElementById('gdrive-client-id').value = driveClientId();
+          document.getElementById('drive-origin').textContent = window.location.origin;
+          renderDriveLast();
+          document.getElementById('drive-modal').classList.add('open');
+          // Skript vorab laden, damit das Anmeldefenster direkt auf den Tipp hin öffnen darf
+          loadGis().catch(function () {});
+        }
+
+        function closeDriveModal() {
+          document.getElementById('drive-modal').classList.remove('open');
+        }
+
+        document.getElementById('btn-drive-open').addEventListener('click', openDriveModal);
+        document.getElementById('btn-drive-close').addEventListener('click', closeDriveModal);
+        document.getElementById('btn-drive-x').addEventListener('click', closeDriveModal);
+        document.getElementById('drive-modal').addEventListener('click', function (e) {
+          if (e.target === this) closeDriveModal();
+        });
+        document.getElementById('gdrive-client-id').addEventListener('input', function () {
+          lsSet(DRIVE_CLIENT_KEY, this.value.trim());
+          driveToken = null;
+        });
+
+        document.getElementById('btn-drive-backup').addEventListener('click', function () {
+          if (driveBusy) return;
+          setDriveBusy(true, 'Anmelden …');
+          getDriveToken().then(function () {
+            driveNotice('Sichere …', 'info');
+            return driveFindFile().then(function (existing) {
+              return driveUpload(backupJsonText(), existing);
+            });
+          }).then(function () {
+            lsSet(DRIVE_LAST_KEY, String(Date.now()));
+            markBackupDone();
+            renderDriveLast();
+            driveNotice('Gesichert in Google Drive (' + DRIVE_FILE_NAME + ').', 'ok');
+          }).catch(function (err) {
+            driveNotice(driveErrorText(err), 'error');
+          }).then(function () { setDriveBusy(false); });
+        });
+
+        document.getElementById('btn-drive-restore').addEventListener('click', function () {
+          if (driveBusy) return;
+          setDriveBusy(true, 'Anmelden …');
+          var fileInfo = null;
+          getDriveToken().then(function () {
+            driveNotice('Suche Sicherung …', 'info');
+            return driveFindFile();
+          }).then(function (f) {
+            if (!f) { var e = new Error('NOT_FOUND'); throw e; }
+            fileInfo = f;
+            return driveFetch('https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media');
+          }).then(function (r) { return r.text(); }).then(function (text) {
+            setDriveBusy(false);
+            driveNotice('');
+            closeDriveModal();
+            requestImport(text);
+          }).catch(function (err) {
+            setDriveBusy(false);
+            driveNotice(err && err.message === 'NOT_FOUND'
+              ? 'In deinem Drive wurde noch keine Sicherung dieser App gefunden. Bitte zuerst sichern.'
+              : driveErrorText(err), 'error');
+          });
+        });
+
         document.getElementById('btn-copy-json').addEventListener('click', function () {
           copyTextToClipboard(backupJsonText(), 'JSON-Backup in Zwischenablage kopiert!', markBackupDone);
         });
@@ -4108,6 +4400,7 @@
           saveState(appState);
           renderAll();
           resetModal.classList.remove('open');
+          document.getElementById('drive-modal').classList.remove('open');
           showToast('App auf Standardwerte zurückgesetzt!');
         });
       }
